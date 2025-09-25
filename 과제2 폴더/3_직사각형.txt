@@ -1,0 +1,37 @@
+#include <string>
+#include <vector>
+
+using namespace std;
+
+int max(int a, int b, int c, int d){
+    int ans;
+    ans = a>b?a:b;
+    ans = ans>c?ans:c;
+    ans = ans>d?ans:d;
+    return ans;
+}
+
+int min(int a, int b, int c, int d){
+    int ans;
+    ans = a<b?a:b;
+    ans = ans<c?ans:c;
+    ans = ans<d?ans:d;
+    return ans;
+}
+
+int solution(vector<vector<int>> dots) {
+    int answer = 0;
+    
+    int minx,miny;
+    int maxx,maxy;
+    
+    minx = min(dots[0][0],dots[1][0], dots[2][0],dots[3][0]);
+    miny = min(dots[0][1],dots[1][1], dots[2][1],dots[3][1]);
+    
+    maxx = max(dots[0][0],dots[1][0], dots[2][0],dots[3][0]);
+    maxy = max(dots[0][1],dots[1][1], dots[2][1],dots[3][1]);
+    
+    answer = (maxx-minx)*(maxy-miny);
+    
+    return answer;
+}
